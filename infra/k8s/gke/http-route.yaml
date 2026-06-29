@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: capable-varahamihira-641316a8eb-route
+  namespace: apps-prod
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: lcnc-gateway
+      namespace: default
+      sectionName: https
+  hostnames:
+    - "cc1fbde45ead-in-south-02.mayson.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /ap-northeast-1-backstractelb-0aa0da-coll-92931ad07d9b48fa8cef29ff58cdc276
+      backendRefs:
+        - name: capable-varahamihira-641316a8eb-srv
+          port: 80

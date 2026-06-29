@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: capable-varahamihira-641316a8eb-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: capable-varahamihira-641316a8eb
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

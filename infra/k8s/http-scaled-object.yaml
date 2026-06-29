@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: capable-varahamihira-641316a8eb-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-0aa0da-coll-92931ad07d9b48fa8cef29ff58cdc276/ # e.g. /infallible-naveen-... capable-varahamihira-641316a8eb/
+  scaleTargetRef:
+    name: capable-varahamihira-641316a8eb-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: capable-varahamihira-641316a8eb-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
